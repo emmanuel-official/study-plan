@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Roadmap · Kratos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #07070b;
+  --s1: #0d0d14;
+  --s2: #12121a;
+  --s3: #181824;
+  --border: #1e1e2e;
+  --border2: #26263a;
+  --text: #ededf5;
+  --muted: #54546e;
+  --muted2: #38384e;
+
+  --forex: #34d399;
+  --forex-dim: #34d39912;
+  --forex-mid: #34d39930;
+  --forex-b: #34d39950;
+
+  --ai: #f97316;
+  --ai-dim: #f9731612;
+  --ai-mid: #f9731630;
+  --ai-b: #f9731650;
+
+  --done: #22c55e;
+  --done-dim: #22c55e18;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  padding: 52px 40px 0;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.header-super {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-super::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.header-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.header-title .fx { color: var(--forex); }
+.header-title .ai { color: var(--ai); }
+
+.header-sub {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 560px;
+  margin-bottom: 36px;
+}
+
+/* progress summary bar */
+.progress-summary {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 52px;
+}
+
+.prog-card {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 22px;
+  min-width: 180px;
+  flex: 1;
+}
+
+.prog-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.prog-nums {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.prog-track {
+  height: 3px;
+  background: var(--border2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.prog-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+/* ── TABS ── */
+.tabs-row {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 40px;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 50;
+}
+
+.tab-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 16px 28px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+  margin-bottom: -1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active-fx { color: var(--forex); border-bottom-color: var(--forex); }
+.tab-btn.active-ai { color: var(--ai); border-bottom-color: var(--ai); }
+
+.tab-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.tab-btn.active-fx .tab-count { background: var(--forex-dim); color: var(--forex); }
+.tab-btn.active-ai .tab-count { background: var(--ai-dim); color: var(--ai); }
+.tab-btn:not(.active-fx):not(.active-ai) .tab-count { background: var(--s2); color: var(--muted); }
+
+/* ── PANELS ── */
+.panel { display: none; max-width: 1000px; margin: 0 auto; padding: 40px 40px 80px; }
+.panel.active { display: block; }
+
+/* phase group */
+.phase-group { margin-bottom: 48px; }
+
+.phase-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.phase-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.phase-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.phase-duration {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* task cards */
+.tasks { display: flex; flex-direction: column; gap: 10px; }
+
+.task-card {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 14px;
+  align-items: start;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  user-select: none;
+}
+
+.task-card:hover { border-color: var(--border2); }
+.task-card.done { background: var(--done-dim); border-color: #22c55e28; }
+
+.task-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.2s;
+  font-size: 12px;
+}
+
+.task-card.done .task-check {
+  background: var(--done);
+  border-color: var(--done);
+  color: white;
+}
+
+.task-card.fx-card.done .task-check { background: var(--forex); border-color: var(--forex); }
+.task-card.ai-card.done .task-check { background: var(--ai); border-color: var(--ai); }
+
+.task-right { display: flex; flex-direction: column; gap: 6px; }
+
+.task-top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.task-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.task-card.done .task-name {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--muted2);
+}
+
+.task-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.type-watch { background: #3b82f618; color: #60a5fa; }
+.type-do    { background: #a855f718; color: #c084fc; }
+.type-read  { background: #f59e0b18; color: #fbbf24; }
+.type-build { background: #10b98118; color: #34d399; }
+.type-rule  { background: #ef444418; color: #f87171; }
+
+.task-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.task-resource {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-top: 2px;
+  width: fit-content;
+  transition: opacity 0.2s;
+}
+
+.task-resource:hover { opacity: 0.75; }
+.task-resource.fx-res { color: var(--forex); background: var(--forex-dim); }
+.task-resource.ai-res { color: var(--ai); background: var(--ai-dim); }
+
+/* callout boxes */
+.callout {
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.callout-fx { background: var(--forex-dim); border: 1px solid var(--forex-mid); color: #a7f3d0; }
+.callout-ai { background: var(--ai-dim); border: 1px solid var(--ai-mid); color: #fed7aa; }
+.callout-warn { background: #ef444412; border: 1px solid #ef444430; color: #fca5a5; }
+
+.callout-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+/* key concept pills */
+.concept-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 6px 0 2px;
+}
+
+.concept {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--s3);
+  color: var(--muted);
+  border: 1px solid var(--border2);
+  letter-spacing: 0.04em;
+}
+
+/* rule card */
+.rule-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.rule-list li {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.rule-list li::before {
+  content: '→';
+  color: var(--muted2);
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* golden rule banner */
+.golden-rule {
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 32px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.golden-rule-fx {
+  background: linear-gradient(135deg, #34d39910, #34d39920);
+  border: 1px solid var(--forex-b);
+}
+
+.golden-rule-ai {
+  background: linear-gradient(135deg, #f9731610, #f9731620);
+  border: 1px solid var(--ai-b);
+}
+
+.golden-rule-icon { font-size: 28px; flex-shrink: 0; }
+
+.golden-rule-text { font-size: 13px; line-height: 1.6; }
+.golden-rule-text strong { display: block; font-size: 15px; margin-bottom: 4px; font-family: 'Syne', sans-serif; }
+
+/* divider */
+.phase-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 40px 0;
+}
+
+@media (max-width: 640px) {
+  .header, .panel { padding-left: 20px; padding-right: 20px; }
+  .tabs-row { padding: 0 20px; overflow-x: auto; }
+  .tab-btn { padding: 14px 18px; white-space: nowrap; }
+  .phase-duration { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-super">Kratos · 2025 · Side Gig Learning Roadmap</div>
+  <h1 class="header-title">
+    <span class="fx">Forex</span> &amp; <span class="ai">AI Agents</span><br>from zero.
+  </h1>
+  <p class="header-sub">
+    Build-first approach. Every phase ends with something real — a trade journal, a live demo account, a working automation, a paying client. Tick tasks as you finish them.
+  </p>
+
+  <!-- Progress cards -->
+  <div class="progress-summary">
+    <div class="prog-card">
+      <div class="prog-label">📈 Forex Progress</div>
+      <div class="prog-nums" id="fxNums">0 / 0</div>
+      <div class="prog-track"><div class="prog-fill" id="fxFill" style="width:0%; background: var(--forex);"></div></div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-label">🤖 AI Agents Progress</div>
+      <div class="prog-nums" id="aiNums">0 / 0</div>
+      <div class="prog-track"><div class="prog-fill" id="aiFill" style="width:0%; background: var(--ai);"></div></div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-label">⚡ Total Completed</div>
+      <div class="prog-nums" id="totalNums">0 / 0</div>
+      <div class="prog-track"><div class="prog-fill" id="totalFill" style="width:0%; background: linear-gradient(90deg, var(--forex), var(--ai));"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-row">
+  <button class="tab-btn active-fx" onclick="switchTab('fx', this)">
+    📈 Forex Trading
+    <span class="tab-count" id="fxTabCount">0</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('ai', this)">
+    🤖 AI Agents
+    <span class="tab-count" id="aiTabCount">0</span>
+  </button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FOREX PANEL
+══════════════════════════════════════════ -->
+<div class="panel active" id="panel-fx">
+
+  <div class="golden-rule golden-rule-fx">
+    <div class="golden-rule-icon">⚠️</div>
+    <div class="golden-rule-text">
+      <strong>The one rule that protects you</strong>
+      Zero live money until you've been consistently profitable on demo for at least 6–8 weeks. Most beginners blow accounts in week one because they skip this. You won't.
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-group">
+    <div class="phase-header">
+      <span class="phase-badge" style="background: var(--forex-dim); color: var(--forex); border: 1px solid var(--forex-mid);">Phase 1</span>
+      <span class="phase-title">Understand the game first</span>
+      <span class="phase-duration">Week 1–2</span>
+    </div>
+
+    <div class="tasks" id="fx-tasks-1">
+
+      <div class="task-card fx-card" data-id="fx-1" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Watch: What is Forex? (The full picture in 20 mins)</div>
+            <span class="task-type type-watch">Watch</span>
+          </div>
+          <div class="task-desc">Understand what forex actually is — currencies, pairs, how the market moves, who the players are. Don't skip this even though you want to jump ahead.</div>
+          <div class="concept-row">
+            <span class="concept">currency pairs</span>
+            <span class="concept">base/quote</span>
+            <span class="concept">bid/ask</span>
+            <span class="concept">spread</span>
+            <span class="concept">pips</span>
+          </div>
+          <a class="task-resource fx-res" href="https://www.youtube.com/watch?v=mFPa7N2oK4E" target="_blank">▶ Trading 212 – Forex Explained → YouTube</a>
+        </div>
+      </div>
+
+      <div class="task-card fx-card" data-id="fx-2" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Open a free demo account on MetaTrader 4 or 5</div>
+            <span class="task-type type-do">Do it</span>
+          </div>
+          <div class="task-desc">Don't read any more until this is done. Go to Exness, IC Markets, or Deriv — all free, no deposit needed. Get MT4/MT5 on your phone or desktop. Open it. Look at charts for 10 minutes.</div>
+          <a class="task-resource fx-res" href="https://www.exness.com" target="_blank">→ Exness (free demo, no deposit)</a>
+        </div>
+      </div>
+
+      <div class="task-card fx-card" data-id="fx-3" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Learn to read a candlestick chart (30 mins, then practice)</div>
+            <span class="task-type type-watch">Watch</span>
+          </div>
+          <div class="task-desc">Every trade you ever make will start with reading a candle chart. Learn what open, close, high, low means. Learn what a bullish and bearish candle looks like. Then open your demo account and identify 10 of each.</div>
+          <div class="concept-row">
+            <span class="concept">candlestick</span>
+            <span class="concept">bullish</span>
+            <span class="concept">bearish</span>
+            <span class="concept">wick / shadow</span>
+            <span class="concept">timeframes</span>
+          </div>
+          <a class="task-resource fx-res" href="https://www.youtube.com/watch?v=pChHgOQ5i74" target="_blank">▶ Candlestick Charts Explained → YouTube</a>
+        </div>
+      </div>
+
+      <div class="task-card fx-card" data-id="fx-4" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Understand lots, leverage, and margin — the numbers that matter</div>
+            <span class="task-type type-watch">Watch</span>
+          </div>
+          <div class="task-desc">This is where most beginners lose money through ignorance. Know what a standard lot, mini lot, and micro lot are. Know what 1:100 leverage actually means. Know what margin call means.</div>
+          <div class="concept-row">
+            <span class="concept">lot size</span>
+            <span class="concept">leverage</span>
+            <span class="concept">margin</span>
+            <span class="concept">margin call</span>
+          </div>
+          <a class="task-resource fx-res" href="https://www.babypips.com/learn/forex/lots-leverage-and-profit-and-loss" target="_blank">→ BabyPips – Lots & Leverage (free)</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-group">
+    <div class="phase-header">
+      <span class="phase-badge" style="background: var(--forex-dim); color: var(--forex); border: 1px solid var(--forex-mid);">Phase 2</span>
+      <span class="phase-title">Learn one strategy — not ten</span>
+      <span class="phase-duration">Week 2–4</span>
+    </div>
+
+    <div class="callout callout-fx">
+      <div class="callout-icon">💡</div>
+      <div>The biggest beginner mistake is learning 5 strategies at once and mastering none. Pick Smart Money Concepts (SMC) — it's the most popular approach with free content everywhere, and it actually explains why price moves, not just patterns.</div>
+    </div>
+
+    <br>
+    <div class="tasks">
+
+      <div class="task-card fx-card" data-id="fx-5" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Watch the full SMC beginner series by The Trading Geek</div>
+            <span class="task-type type-watch">Watch</span>
+          </div>
+          <div class="task-desc">This is your primary curriculum. Watch the full free series — don't skip episodes. After each video, open your demo chart and find one real example of what you just learned.</div>
+          <div class="concept-row">
+            <span class="concept">market structure</span>
+            <span class="concept">BOS</span>
+            <span class="concept">ChoCH</span>
+            <span class="concept">order blocks</span>
+            <span class="concept">liquidity</span>
+          </div>
+          <a class="task-resource fx-res" href="https://www.youtube.com/@TheTradingGeek" target="_blank">▶ The Trading Geek – SMC Series → YouTube</a>
+        </div>
+      </div>
+
+      <div class="task-card fx-card" data-id="fx-6" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Learn support &amp; resistance — the backbone of every trade</div>
+            <span class="task-type type-watch">Watch</span>
+          </div>
+          <div class="task-desc">Before any fancy SMC concepts, you need to be able to spot key price levels. Draw S&R on 5 different pairs on your demo account after watching.</div>
+          <div class="concept-row">
+            <span class="concept">support</span>
+            <span class="concept">resistance</span>
+            <span class="concept">key levels</span>
+            <span class="concept">zones</span>
+          </div>
+          <a class="task-resource fx-res" href="https://www.youtube.com/watch?v=xQOE8fRJB9s" target="_blank">▶ Support & Resistance Masterclass → YouTube</a>
+        </div>
+      </div>
+
+      <div class="task-card fx-card" data-id="fx-7" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Set up a trade journal — paper or Notion, start now</div>
+            <span class="task-type type-do">Do it</span>
+          </div>
+          <div class="task-desc">Every demo trade must be logged. Entry price, stop loss, take profit, why you entered, what happened. This is how you learn — the journal teaches you what your chart can't.</div>
+          <div class="concept-row">
+            <span class="concept">entry</span>
+            <span class="concept">stop loss</span>
+            <span class="concept">take profit</span>
+            <span class="concept">R:R ratio</span>
+          </div>
+          <a class="task-resource fx-res" href="https://www.notion.so" target="_blank">→ Notion (free – build a simple table)</a>
+        </div>
+      </div>
+
+      <div class="task-card fx-card" data-id="fx-8" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Place your first 10 demo trades using only what you know so far</div>
+            <span class="task-type type-build">Build</span>
+          </div>
+          <div class="task-desc">Don't wait until you "know enough." Place 10 demo trades based on S&R and basic structure. They'll probably be bad — that's the point. Log every single one. Review after all 10 are closed.</div>
+          <div class="callout callout-warn" style="margin-top:10px;">
+            <div class="callout-icon">⚠️</div>
+            <div>Never risk more than 1% of your demo balance per trade — even on demo. Build the habit now so it's automatic when it's real money.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-group">
+    <div class="phase-header">
+      <span class="phase-badge" style="background: var(--forex-dim); color: var(--forex); border: 1px solid var(--forex-mid);">Phase 3</span>
+      <span class="phase-title">Build a real system &amp; backtest it</span>
+      <span class="phase-duration">Week 4–8</span>
+    </div>
+
+    <div class="tasks">
+
+      <div class="task-card fx-card" data-id="fx-9" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Learn risk management — the only thing that keeps you alive long term</div>
+            <span class="task-type type-read">Read</span>
+          </div>
+          <div class="task-desc">Study the 1% rule, R:R ratios, and position sizing. Understand that a trader who wins 40% of trades can still be profitable with good risk management. Most traders don't know this.</div>
+          <div class="concept-row">
+            <span class="concept">1% rule</span>
+            <span class="concept">position sizing</span>
+            <span class="concept">risk:reward</span>
+            <span class="concept">drawdown</span>
+          </div>
+          <a class="task-resource fx-res" href="https://www.babypips.com/learn/forex/risk-management" target="_blank">→ BabyPips – Risk Management (free)</a>
+        </div>
+      </div>
+
+      <div class="task-card fx-card" data-id="fx-10" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Deep-dive: Order Blocks &amp; Fair Value Gaps (FVG)</div>
+            <span class="task-type type-watch">Watch</span>
+          </div>
+          <div class="task-desc">These are the two core SMC entry concepts. An order block is where big money (banks/institutions) placed orders — price often returns there. FVGs are imbalances in price that tend to get filled. Learn to spot both.</div>
+          <div class="concept-row">
+            <span class="concept">order block</span>
+            <span class="concept">FVG</span>
+            <span class="concept">imbalance</span>
+            <span class="concept">institutional level</span>
+          </div>
+          <a class="task-resource fx-res" href="https://www.youtube.com/@ICT_Official" target="_blank">▶ ICT (Inner Circle Trader) → YouTube — free full curriculum</a>
+        </div>
+      </div>
+
+      <div class="task-card fx-card" data-id="fx-11" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Backtest your strategy on TradingView — 30 past setups</div>
+            <span class="task-type type-build">Build</span>
+          </div>
+          <div class="task-desc">Go back in chart history on TradingView and find 30 setups that match your strategy. Mark where you would have entered, stop loss, take profit. Count wins vs losses. This gives you statistical confidence before trading live.</div>
+          <div class="concept-row">
+            <span class="concept">backtesting</span>
+            <span class="concept">win rate</span>
+            <span class="concept">expectancy</span>
+          </div>
+          <a class="task-resource fx-res" href="https://www.tradingview.com" target="_blank">→ TradingView (free plan is enough)</a>
+        </div>
+      </div>
+
+      <div class="task-card fx-card" data-id="fx-12" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Trade demo consistently for 6 straight weeks — log everything</div>
+            <span class="task-type type-build">Build</span>
+          </div>
+          <div class="task-desc">This is the gate before live money. 6 weeks. At least 30 demo trades. Journal filled out. If you're profitable over those 6 weeks with your system, you're ready for a small live account. If not, stay on demo.</div>
+          <div class="callout callout-fx" style="margin-top:10px;">
+            <div class="callout-icon">📊</div>
+            <div>Review your journal every Friday. Look for patterns in your losses — same time of day? Same pair? Same setup? Your journal will tell you what to fix.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-group">
+    <div class="phase-header">
+      <span class="phase-badge" style="background: var(--forex-dim); color: var(--forex); border: 1px solid var(--forex-mid);">Phase 4</span>
+      <span class="phase-title">Go live — with real discipline</span>
+      <span class="phase-duration">Month 3+</span>
+    </div>
+
+    <div class="tasks">
+
+      <div class="task-card fx-card" data-id="fx-13" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Fund a small live account — only money you can completely afford to lose</div>
+            <span class="task-type type-do">Do it</span>
+          </div>
+          <div class="task-desc">Start with $50–$100 maximum. The goal is not to make money yet — it's to experience the psychological difference between demo and live trading. Real money feels completely different. That's what you're learning here.</div>
+          <ul class="rule-list" style="margin-top:8px;">
+            <li>Still max 1% risk per trade</li>
+            <li>Same strategy you backtested — no improvising</li>
+            <li>If you lose 20% of the account, stop and go back to demo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task-card fx-card" data-id="fx-14" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Learn to read an economic calendar — avoid trading the news</div>
+            <span class="task-type type-read">Read</span>
+          </div>
+          <div class="task-desc">High-impact news events (NFP, interest rate decisions, CPI) cause massive unpredictable spikes. As a beginner, simply don't trade 30 minutes before or after a red-flag news event. Bookmark Forex Factory and check it before every session.</div>
+          <div class="concept-row">
+            <span class="concept">NFP</span>
+            <span class="concept">CPI</span>
+            <span class="concept">interest rates</span>
+            <span class="concept">high impact</span>
+          </div>
+          <a class="task-resource fx-res" href="https://www.forexfactory.com/calendar" target="_blank">→ Forex Factory Calendar (bookmark this)</a>
+        </div>
+      </div>
+
+      <div class="task-card fx-card" data-id="fx-15" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Do your first full monthly review — honest numbers only</div>
+            <span class="task-type type-rule">Review</span>
+          </div>
+          <div class="task-desc">At end of month 3, pull your journal and calculate: total trades, win rate, average R:R, net profit/loss. Be brutally honest. This number tells you if the strategy is working or if something needs to change.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     AI AGENTS PANEL
+══════════════════════════════════════════ -->
+<div class="panel" id="panel-ai">
+
+  <div class="golden-rule golden-rule-ai">
+    <div class="golden-rule-icon">🔑</div>
+    <div class="golden-rule-text">
+      <strong>The mindset that makes this work</strong>
+      You don't need to code. AI agents are about connecting tools together — inputs, logic, outputs. Start with something you personally need, build it, then build the same thing for a paying client. That's the whole business model.
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-group">
+    <div class="phase-header">
+      <span class="phase-badge" style="background: var(--ai-dim); color: var(--ai); border: 1px solid var(--ai-mid);">Phase 1</span>
+      <span class="phase-title">Understand what an AI agent actually is</span>
+      <span class="phase-duration">Week 1</span>
+    </div>
+
+    <div class="tasks">
+
+      <div class="task-card ai-card" data-id="ai-1" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Watch: AI Automation explained in plain English (no code)</div>
+            <span class="task-type type-watch">Watch</span>
+          </div>
+          <div class="task-desc">Before touching any tool, understand what "AI agent" actually means. An agent is a system that takes an input, reasons about it (using an AI model like Claude or GPT), and takes an action. Watch this and you'll see why it's simpler than it sounds.</div>
+          <div class="concept-row">
+            <span class="concept">trigger</span>
+            <span class="concept">action</span>
+            <span class="concept">workflow</span>
+            <span class="concept">API</span>
+            <span class="concept">automation</span>
+          </div>
+          <a class="task-resource ai-res" href="https://www.youtube.com/@TechWithTim" target="_blank">▶ Tech With Tim – AI Agents Explained → YouTube</a>
+        </div>
+      </div>
+
+      <div class="task-card ai-card" data-id="ai-2" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Create a free Make.com account and open it</div>
+            <span class="task-type type-do">Do it</span>
+          </div>
+          <div class="task-desc">Make.com is your primary tool. It's visual, drag-and-drop, and has a generous free plan. Don't build anything yet — just create your account, log in, and look around. Click "Create a new scenario" and see what modules look like.</div>
+          <a class="task-resource ai-res" href="https://www.make.com" target="_blank">→ Make.com (free plan, no credit card)</a>
+        </div>
+      </div>
+
+      <div class="task-card ai-card" data-id="ai-3" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Watch Make.com crash course — understand the canvas</div>
+            <span class="task-type type-watch">Watch</span>
+          </div>
+          <div class="task-desc">Watch while clicking around inside Make. You want to understand: what a module is, what a scenario is, how connections work, what the data flow looks like. Do not try to build yet — just watch and explore.</div>
+          <a class="task-resource ai-res" href="https://www.youtube.com/watch?v=pCK1WBpKqS0" target="_blank">▶ Make.com Full Beginner Tutorial → YouTube</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-group">
+    <div class="phase-header">
+      <span class="phase-badge" style="background: var(--ai-dim); color: var(--ai); border: 1px solid var(--ai-mid);">Phase 2</span>
+      <span class="phase-title">Build your first real automation</span>
+      <span class="phase-duration">Week 1–2</span>
+    </div>
+
+    <div class="callout callout-ai">
+      <div class="callout-icon">🎯</div>
+      <div>Build things you personally need first. You understand the problem better, you'll test it harder, and you'll know when it's actually working. Then you charge someone else to build the same thing.</div>
+    </div>
+
+    <br>
+    <div class="tasks">
+
+      <div class="task-card ai-card" data-id="ai-4" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Build #1 — YouTube video idea generator (personal use)</div>
+            <span class="task-type type-build">Build</span>
+          </div>
+          <div class="task-desc">Connect: Google Sheets (list of niches you care about) → Make.com → OpenAI/Claude API → sends 5 video ideas to your Gmail every Monday morning. This teaches you: triggers, HTTP requests, AI API calls, email actions. All in one.</div>
+          <div class="concept-row">
+            <span class="concept">Google Sheets trigger</span>
+            <span class="concept">HTTP module</span>
+            <span class="concept">AI prompt</span>
+            <span class="concept">email action</span>
+          </div>
+          <a class="task-resource ai-res" href="https://platform.openai.com" target="_blank">→ OpenAI API (free $5 credit on signup)</a>
+        </div>
+      </div>
+
+      <div class="task-card ai-card" data-id="ai-5" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Learn what webhooks and APIs are — 20 minute explainer</div>
+            <span class="task-type type-watch">Watch</span>
+          </div>
+          <div class="task-desc">90% of AI automations use webhooks and APIs to connect tools. You don't need to code them — you just need to understand the concept: a webhook is a URL that receives data, an API is a URL you send data to. That's it.</div>
+          <div class="concept-row">
+            <span class="concept">webhook</span>
+            <span class="concept">API key</span>
+            <span class="concept">JSON</span>
+            <span class="concept">GET / POST</span>
+          </div>
+          <a class="task-resource ai-res" href="https://www.youtube.com/watch?v=s7wmiS2mSXY" target="_blank">▶ What is an API? – Explained Simply → YouTube</a>
+        </div>
+      </div>
+
+      <div class="task-card ai-card" data-id="ai-6" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Build #2 — WhatsApp / Telegram chatbot that answers questions</div>
+            <span class="task-type type-build">Build</span>
+          </div>
+          <div class="task-desc">Connect Telegram Bot (free to create via @BotFather) → Make.com → OpenAI → reply back in Telegram. You now have a custom AI chatbot. This is one of the most sellable automations to small businesses.</div>
+          <div class="concept-row">
+            <span class="concept">Telegram Bot API</span>
+            <span class="concept">webhook trigger</span>
+            <span class="concept">message context</span>
+          </div>
+          <a class="task-resource ai-res" href="https://core.telegram.org/bots" target="_blank">→ Telegram BotFather (free bot creation)</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-group">
+    <div class="phase-header">
+      <span class="phase-badge" style="background: var(--ai-dim); color: var(--ai); border: 1px solid var(--ai-mid);">Phase 3</span>
+      <span class="phase-title">Build client-ready automations</span>
+      <span class="phase-duration">Week 3–6</span>
+    </div>
+
+    <div class="tasks">
+
+      <div class="task-card ai-card" data-id="ai-7" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Build #3 — Lead capture + instant AI follow-up system</div>
+            <span class="task-type type-build">Build</span>
+          </div>
+          <div class="task-desc">Someone fills a Google Form (or Typeform) → Make.com picks it up → AI writes a personalised follow-up email → sends it automatically. This is genuinely useful for any small business — salons, tutors, online stores. Package this as your first sellable service.</div>
+          <div class="concept-row">
+            <span class="concept">form trigger</span>
+            <span class="concept">personalisation</span>
+            <span class="concept">email automation</span>
+            <span class="concept">CRM</span>
+          </div>
+          <a class="task-resource ai-res" href="https://www.youtube.com/@LearnWithJon" target="_blank">▶ Learn With Jon – Make.com Client Systems → YouTube</a>
+        </div>
+      </div>
+
+      <div class="task-card ai-card" data-id="ai-8" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Build #4 — Social media content repurposer</div>
+            <span class="task-type type-build">Build</span>
+          </div>
+          <div class="task-desc">Input: a YouTube video title or blog post topic → AI generates a Twitter thread, Instagram caption, and LinkedIn post in one run. You can use this for your own channel and charge content creators to build it for them.</div>
+          <div class="concept-row">
+            <span class="concept">prompt engineering</span>
+            <span class="concept">multi-output</span>
+            <span class="concept">content pipeline</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card ai-card" data-id="ai-9" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Learn prompt engineering — how to talk to AI models properly</div>
+            <span class="task-type type-read">Read</span>
+          </div>
+          <div class="task-desc">The quality of your AI agent is mostly determined by how well you write the prompt. Learn: system prompts, role assignment, few-shot examples, output formatting. A well-prompted GPT-4o beats a poorly-prompted GPT-4 every time.</div>
+          <div class="concept-row">
+            <span class="concept">system prompt</span>
+            <span class="concept">few-shot</span>
+            <span class="concept">role</span>
+            <span class="concept">temperature</span>
+            <span class="concept">JSON output</span>
+          </div>
+          <a class="task-resource ai-res" href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank">→ OpenAI Prompt Engineering Guide (free)</a>
+        </div>
+      </div>
+
+      <div class="task-card ai-card" data-id="ai-10" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Give one automation away free to someone you know</div>
+            <span class="task-type type-do">Do it</span>
+          </div>
+          <div class="task-desc">Find a small business — could be a barber, a classmate selling something, a family member's shop. Build them something small and free. Get their honest feedback. Fix what doesn't work. This is your case study and first testimonial.</div>
+          <div class="callout callout-ai" style="margin-top:10px;">
+            <div class="callout-icon">🤝</div>
+            <div>The free client isn't charity — they're your portfolio. "I built an automated follow-up system for a business that increased their response rate by X%" is worth more than any course certificate.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-group">
+    <div class="phase-header">
+      <span class="phase-badge" style="background: var(--ai-dim); color: var(--ai); border: 1px solid var(--ai-mid);">Phase 4</span>
+      <span class="phase-title">Sell it — package &amp; price your services</span>
+      <span class="phase-duration">Month 2–3</span>
+    </div>
+
+    <div class="tasks">
+
+      <div class="task-card ai-card" data-id="ai-11" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Create 3 packaged service offers with clear prices</div>
+            <span class="task-type type-do">Do it</span>
+          </div>
+          <div class="task-desc">Don't sell "AI automation." Sell specific outcomes. Example: "AI Follow-Up Bot — $80 setup, $15/month maintenance" or "Content Repurposer — $60 one-time." Three offers: a small starter, a mid-tier, a custom project rate.</div>
+          <div class="concept-row">
+            <span class="concept">productised service</span>
+            <span class="concept">one-time vs retainer</span>
+            <span class="concept">scope creep</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card ai-card" data-id="ai-12" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">List your service on Fiverr and Contra — one gig each</div>
+            <span class="task-type type-do">Do it</span>
+          </div>
+          <div class="task-desc">Fiverr for inbound — people searching for "AI automation" and "chatbot setup." Contra for outbound — connect with founders and creators directly. Both are free to list. Price low to start, raise after 3 reviews.</div>
+          <a class="task-resource ai-res" href="https://www.contra.com" target="_blank">→ Contra (freelancer platform, no fees)</a>
+        </div>
+      </div>
+
+      <div class="task-card ai-card" data-id="ai-13" onclick="toggle(this)">
+        <div class="task-check">✓</div>
+        <div class="task-right">
+          <div class="task-top-row">
+            <div class="task-name">Level up: explore n8n for more advanced / self-hosted workflows</div>
+            <span class="task-type type-watch">Watch</span>
+          </div>
+          <div class="task-desc">Once Make.com feels comfortable, look at n8n. It's open-source, more powerful, and you can self-host it — meaning zero per-operation costs for bigger automations. It has a steeper learning curve but unlocks higher-value projects.</div>
+          <div class="concept-row">
+            <span class="concept">self-hosted</span>
+            <span class="concept">nodes</span>
+            <span class="concept">code node</span>
+            <span class="concept">Railway.app</span>
+          </div>
+          <a class="task-resource ai-res" href="https://www.youtube.com/@LeonvdBerg" target="_blank">▶ Leon van den Berg – n8n Tutorials → YouTube</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast" style="
+  position:fixed; bottom:24px; right:24px;
+  background:#1a1a26; border:1px solid #26263a;
+  border-radius:10px; padding:11px 18px;
+  font-size:13px; font-weight:500; color:#ededf5;
+  z-index:300; transform:translateY(50px); opacity:0;
+  transition:all 0.3s; pointer-events:none;
+"></div>
+
+<script>
+// ── STORAGE ──────────────────────────────────────
+const SK = 'kratos_roadmap_v1';
+let done = new Set();
+
+async function loadDone() {
+  try {
+    const r = await window.storage.get(SK);
+    if (r && r.value) done = new Set(JSON.parse(r.value));
+  } catch(e) { done = new Set(); }
+  applyDone();
+  updateProgress();
+}
+
+async function saveDone() {
+  try { await window.storage.set(SK, JSON.stringify([...done])); } catch(e) {}
+}
+
+function applyDone() {
+  document.querySelectorAll('.task-card').forEach(card => {
+    if (done.has(card.dataset.id)) card.classList.add('done');
+    else card.classList.remove('done');
+  });
+}
+
+// ── TOGGLE ───────────────────────────────────────
+function toggle(card) {
+  const id = card.dataset.id;
+  if (done.has(id)) {
+    done.delete(id);
+    card.classList.remove('done');
+  } else {
+    done.add(id);
+    card.classList.add('done');
+    showToast('Task marked complete ✓');
+  }
+  saveDone();
+  updateProgress();
+}
+
+// ── PROGRESS ─────────────────────────────────────
+function updateProgress() {
+  const fxCards = [...document.querySelectorAll('.fx-card')];
+  const aiCards = [...document.querySelectorAll('.ai-card')];
+
+  const fxDone = fxCards.filter(c => done.has(c.dataset.id)).length;
+  const aiDone = aiCards.filter(c => done.has(c.dataset.id)).length;
+  const total = fxCards.length + aiCards.length;
+  const totalDone = fxDone + aiDone;
+
+  document.getElementById('fxNums').textContent = `${fxDone} / ${fxCards.length}`;
+  document.getElementById('aiNums').textContent = `${aiDone} / ${aiCards.length}`;
+  document.getElementById('totalNums').textContent = `${totalDone} / ${total}`;
+
+  document.getElementById('fxFill').style.width = fxCards.length ? `${(fxDone/fxCards.length)*100}%` : '0%';
+  document.getElementById('aiFill').style.width = aiCards.length ? `${(aiDone/aiCards.length)*100}%` : '0%';
+  document.getElementById('totalFill').style.width = total ? `${(totalDone/total)*100}%` : '0%';
+
+  document.getElementById('fxTabCount').textContent = `${fxDone}/${fxCards.length}`;
+  document.getElementById('aiTabCount').textContent = `${aiDone}/${aiCards.length}`;
+}
+
+// ── TABS ─────────────────────────────────────────
+let currentTab = 'fx';
+
+function switchTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active-fx', 'active-ai');
+  });
+  btn.classList.add('active-' + tab);
+}
+
+// ── TOAST ────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.opacity = '1';
+  t.style.transform = 'translateY(0)';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    t.style.opacity = '0';
+    t.style.transform = 'translateY(50px)';
+  }, 2000);
+}
+
+// ── INIT ─────────────────────────────────────────
+loadDone();
+</script>
+</body>
+</html>
